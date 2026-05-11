@@ -1,0 +1,158 @@
+openapi: 3.0.0
+info:
+  title: Udomi Ljubimca API
+  description: API za udomljavanje ljubimaca.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5001/api
+tags:
+  - name: Pet
+    description: Ljubimac dostupan za udomljavanje
+
+paths:
+  /pets:
+    get:
+      tags:
+        - Pet
+      description: Lista svih ljubimaca.
+      operationId: api.getPets
+      responses:
+        '200':
+          description: Lista svih ljubimaca.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pet"
+    post:
+      tags:
+        - Pet
+      operationId: api.createPet
+      description: Kreiranje novog ljubimca.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PetInput"
+      responses:
+        '201':
+          description: Uspešno kreiran ljubimac.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+  /pets/{id}:
+    get:
+      tags:
+        - Pet
+      description: Vraća ljubimca sa datim id-om.
+      operationId: api.getPetById
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Ljubimac pronađen.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+        '404':
+          description: Ljubimac nije pronađen.
+    patch:
+      tags:
+        - Pet
+      description: Ažurira ljubimca sa datim id-om.
+      operationId: api.updatePetById
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PetUpdate"
+      responses:
+        '200':
+          description: Ljubimac ažuriran.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+        '404':
+          description: Ljubimac nije pronađen.
+    delete:
+      tags:
+        - Pet
+      description: Briše ljubimca sa datim id-om.
+      operationId: api.removePetById
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Ljubimac obrisan.
+        '404':
+          description: Ljubimac nije pronađen.
+
+components:
+  schemas:
+    Pet:
+      type: object
+      x-tablename: pet
+      properties:
+        id:
+          type: integer
+          x-primary-key: true
+          x-autoincrement: true
+        ime:
+          type: string
+          description: Ime ljubimca
+        vrsta:
+          type: string
+          description: Vrsta ljubimca (npr. pas, mačka)
+        slika:
+          type: string
+          description: URL slike ljubimca
+        opis:
+          type: string
+          description: Opis ljubimca
+      required:
+        - ime
+        - vrsta
+    PetInput:
+      type: object
+      properties:
+        ime:
+          type: string
+        vrsta:
+          type: string
+        slika:
+          type: string
+        opis:
+          type: string
+      required:
+        - ime
+        - vrsta
+    PetUpdate:
+      type: object
+      properties:
+        ime:
+          type: string
+        vrsta:
+          type: string
+        slika:
+          type: string
+        opis:
+          type: string
+

@@ -1,8 +1,6 @@
-#  MeteoAPI
+#  petapi
 
-REST API za meteorološke podatke - merenja, lokacije, varijable i izvori. Flask + PostgreSQL + Swagger.
-
-
+REST API za udomljavanje ljubimaca. Flask + PostgreSQL + Swagger.
 
 ##  Pokretanje
 
@@ -27,16 +25,16 @@ python app.py
 | API | `http://localhost:5001` |
 | PostgreSQL | `localhost:5432` |
 
-**DB kredencijali:** `meteoapi` / `meteoapi123`
+**DB kredencijali:** `petapi` / `petapi123`
 
 ---
 
 ##  API Endpoints
 
-- `GET /api/measurements` - Sve meritve
-- `GET /api/variable` - Sve varijable
-- `GET /api/location` - Sve lokacije
-- `GET /api/source` - Svi izvori
+- `GET /api/pets` - Lista svih ljubimaca
+- `POST /api/pets` - Dodaj ljubimca
+- `PATCH /api/pets/{id}` - Izmeni postojeceg ljubimca na osnovu ID-a
+- `DELETE /api/pets/{id}` - Obrisi postojeceg ljubimca na osnovu ID-a
 
 Kompletan opis na Swagger UI: `http://localhost:5001/api/ui/`
 
@@ -60,7 +58,7 @@ src/
 ├── api.py           # API operacije
 ├── database.py      # DB konfiguracija
 ├── models.py        # Modeli (auto-generisano)
-├── meteoapi.yaml    # OpenAPI specifikacija
+├── petapi.yaml    # OpenAPI specifikacija
 └── swagger.py       # Swagger UI
 ```
 

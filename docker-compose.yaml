@@ -12,21 +12,21 @@ services:
       db:
         condition: service_healthy
     environment:
-      - DATABASE_URL=postgresql://meteoapi:meteoapi123@db:5432/meteoapi
+      - DATABASE_URL=postgresql://petapi:petapi123@db:5432/petapi
 
   db:
     image: postgres:latest
     restart: always
     environment:
-      POSTGRES_DB: meteoapi
-      POSTGRES_USER: meteoapi
-      POSTGRES_PASSWORD: meteoapi123
+      POSTGRES_DB: petapi
+      POSTGRES_USER: petapi
+      POSTGRES_PASSWORD: petapi123
     ports:
       - "5432:5432"
     expose:
       - 5432
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U meteoapi -d meteoapi"]
+      test: ["CMD-SHELL", "pg_isready -U petapi -d petapi"]
       interval: 10s
       timeout: 5s
       retries: 5

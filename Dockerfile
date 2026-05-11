@@ -11,4 +11,4 @@ RUN pip install -r requirements.txt
 
 COPY src/ .
 
-CMD ["openalchemy generate meteoapi.yaml models.py"]
+CMD ["openalchemy generate petapi.yaml models.py"]
