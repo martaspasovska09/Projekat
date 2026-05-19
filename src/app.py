@@ -6,10 +6,7 @@ import models
 
 app = connexion.FlaskApp(__name__, specification_dir=os.path.dirname(__file__))
 
-database_url = os.environ.get(
-    "DATABASE_URL",
-    "sqlite:///" + os.path.join(os.path.dirname(__file__), "petapi.db"),
-)
+database_url = os.environ["DATABASE_URL"]
 app.app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 database.db.init_app(app.app)
 with app.app.app_context():
